@@ -12,10 +12,12 @@ Desktop.ini
 *.bak
 *.tmp
 
-# Runtime logs
+# Runtime logs and bytecode
 *.log
 error_log
 php_errors.log
+__pycache__/
+*.pyc
 
 # Claude Code — celý adresár je lokálny
 .claude/

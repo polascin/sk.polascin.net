@@ -5,68 +5,65 @@
   if (!config || !/^[a-z0-9]+$/.test(config.dataset.project || "")) return;
   const allowed = (config.dataset.paths || "/,/index.php").split(",");
   if (!allowed.includes(location.pathname)) return;
-  // Quote pages use public ?data=<id>; allow that key only on refbook, still block private tokens.
-  const allowedQuery = ["lang", "slug", "page", "category"];
-  if (location.pathname === "/refbook.sk.php") allowedQuery.push("data");
-  if ([...new URLSearchParams(location.search).keys()].some(k => !allowedQuery.includes(k))) return;
+  const isQuoteUrl = url => url.pathname === "/refbook.sk.php" && /^\?data=[1-9][0-9]*$/.test(url.search);
+  if (location.pathname === "/refbook.sk.php" ? !isQuoteUrl(location) : location.search !== "") return;
+  if (location.hash && !["#obsah", "#citat"].includes(location.hash)) return;
+  // Clarity can also record the referring URL, independently of page text masking.
+  if (document.referrer) {
+    let referrer;
+    try {
+      referrer = new URL(document.referrer);
+    } catch {
+      return;
+    }
+    if (referrer.search && !(referrer.origin === location.origin && isQuoteUrl(referrer))) return;
+  }
   const project = config.dataset.project;
   const external = config.dataset.consent === "external";
   const key = "clarity-consent-v1-" + project;
   const sk = document.documentElement.lang.startsWith("sk");
+  const consentDuration = 180 * 86400000;
+  const maxTimeout = 2 ** 31 - 1;
   let loaded = false;
+  let expiresAt = null;
+  let expiryTimer;
   let banner;
   let openedFromSettings = false;
   const read = () => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
-  const save = granted => { try { localStorage.setItem(key, JSON.stringify({granted, expires: Date.now() + 180 * 86400000})); } catch { /* Consent still applies for this page. */ } };
-  function focusables() {
-    if (!banner) return [];
-    return [...banner.querySelectorAll('a[href], button:not([disabled])')].filter(
-      el => !el.hasAttribute("disabled") && el.tabIndex !== -1
-    );
-  }
-  function setExpanded(open) {
-    settings.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  function onKey(e) {
-    if (!banner) return;
-    if (e.key === "Escape") {
-      e.preventDefault();
-      if (openedFromSettings) {
-        closeBanner();
-        settings.focus();
-      } else {
-        // First-visit Escape is an explicit dismiss → decline and persist.
-        apply(false);
-      }
-      return;
-    }
-    if (e.key !== "Tab") return;
-    const items = focusables();
-    if (items.length === 0) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey) {
-      if (document.activeElement === first || !banner.contains(document.activeElement)) {
-        e.preventDefault();
-        last.focus();
-      }
-    } else if (document.activeElement === last || !banner.contains(document.activeElement)) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
+  const save = (granted, expires) => { try { localStorage.setItem(key, JSON.stringify({granted, expires})); } catch { /* Consent still applies for this page. */ } };
+  const isCurrent = value => value && typeof value.granted === "boolean"
+    && Number.isFinite(value.expires) && value.expires > Date.now();
   function closeBanner() {
     if (!banner) return;
+    banner.close();
     banner.remove();
     banner = null;
     openedFromSettings = false;
-    setExpanded(false);
-    window.removeEventListener("keydown", onKey);
+    settings.setAttribute("aria-expanded", "false");
   }
-  function apply(granted, persist = true) {
+  function promptAgain() {
+    try { localStorage.removeItem(key); } catch { /* Ask again even if storage cannot be cleared. */ }
+    if (!banner && !["/privacy", "/privacy.php"].includes(location.pathname)) show();
+  }
+  function checkExpiry() {
+    clearTimeout(expiryTimer);
+    if (expiresAt === null) return;
+    const remaining = expiresAt - Date.now();
+    if (remaining <= 0) {
+      const sdkLoaded = loaded;
+      apply(false, false);
+      if (!sdkLoaded) promptAgain();
+    } else {
+      expiryTimer = setTimeout(checkExpiry, Math.min(remaining, maxTimeout));
+    }
+  }
+  function apply(granted, persist = true, expires = null) {
     // Capture before closeBanner() clears the flag (Escape path already restores focus).
     const returnToSettings = openedFromSettings;
-    if (persist && !external) save(granted);
+    if (persist && !external) {
+      expires = Date.now() + consentDuration;
+      save(granted, expires);
+    }
     if (granted) {
       if (!loaded) {
         // Mask text before the Clarity tag runs, including quote pages with ?data=.
@@ -82,22 +79,44 @@
         document.head.appendChild(script);
         loaded = true;
       }
+      expiresAt = expires;
+      checkExpiry();
     } else {
+      expiresAt = null;
+      clearTimeout(expiryTimer);
       if (window.clarity) window.clarity("consentv2", {analytics_Storage: "denied", ad_Storage: "denied"});
-      for (const name of ["_clck", "_clsk"]) {
-        document.cookie = name + "=; Max-Age=0; Path=/; SameSite=Lax";
+      // Mazanie musí trafiť Path, Domain aj Secure, inak Secure cookie v prehliadači ostane.
+      const expireCookie = (name) => {
+        const domains = [""];
         const parts = location.hostname.split(".");
         while (parts.length > 1) {
-          document.cookie = name + "=; Max-Age=0; Path=/; Domain=." + parts.join(".") + "; SameSite=Lax";
+          domains.push("." + parts.join("."));
           parts.shift();
         }
-      }
+        const variants = [
+          "; Path=/; SameSite=Lax",
+          "; Path=/; Secure; SameSite=Lax",
+          "; Path=/; Secure; SameSite=None",
+        ];
+        for (const domain of domains) {
+          const domainAttr = domain === "" ? "" : "; Domain=" + domain;
+          for (const variant of variants) {
+            document.cookie = name + "=; Max-Age=0" + variant + domainAttr;
+          }
+        }
+      };
+      for (const name of ["_clck", "_clsk"]) expireCookie(name);
       // Stop the already loaded SDK, including its cookieless mode.
       // Same boolean that gates reload: do not focus then reload.
-      if (loaded && persist) {
+      if (loaded) {
         closeBanner();
         location.reload();
         return;
+      }
+      // A stored denial expires on the same schedule as a grant, including in an open tab.
+      if (Number.isFinite(expires) && expires > Date.now()) {
+        expiresAt = expires;
+        checkExpiry();
       }
     }
     closeBanner();
@@ -123,20 +142,23 @@
   settings.setAttribute("aria-haspopup", "dialog");
   settings.textContent = sk ? "Nastavenia analytiky" : "Analytics settings";
   settings.addEventListener("click", () => show(true));
-  (document.querySelector("footer") || document.body).appendChild(settings);
+  (config.closest("footer") || document.body).appendChild(settings);
   function show(fromSettings = false) {
-    if (banner) {
-      const items = focusables();
-      if (items.length) items[0].focus();
-      return;
-    }
+    if (banner) return;
     openedFromSettings = fromSettings;
-    banner = document.createElement("section");
+    banner = document.createElement("dialog");
     banner.className = "clarity-consent";
-    banner.setAttribute("role", "dialog");
-    banner.setAttribute("aria-modal", "true");
     banner.setAttribute("aria-labelledby", "clarity-consent-title");
     banner.setAttribute("aria-describedby", "clarity-consent-desc");
+    banner.addEventListener("cancel", e => {
+      e.preventDefault();
+      if (openedFromSettings) {
+        closeBanner();
+        settings.focus();
+      } else {
+        apply(false);
+      }
+    });
     const title = document.createElement("h2");
     title.id = "clarity-consent-title";
     title.textContent = sk ? "Voliteľná analytika" : "Optional analytics";
@@ -150,6 +172,7 @@
     link.textContent = sk ? "Ochrana súkromia" : "Privacy policy";
     const decline = document.createElement("button");
     decline.type = "button";
+    decline.setAttribute("autofocus", "");
     decline.textContent = sk ? "Odmietnuť" : "Decline";
     decline.addEventListener("click", () => apply(false));
     const accept = document.createElement("button");
@@ -158,18 +181,33 @@
     accept.addEventListener("click", () => apply(true));
     banner.append(title, text, link, decline, accept);
     document.body.appendChild(banner);
-    setExpanded(true);
-    window.addEventListener("keydown", onKey);
-    // Always move focus into the modal (first-visit and settings reopen).
-    decline.focus();
+    banner.showModal();
+    settings.setAttribute("aria-expanded", "true");
   }
   const stored = read();
-  if (stored && stored.expires > Date.now() && typeof stored.granted === "boolean") apply(stored.granted, false);
-  else show();
-  window.addEventListener("storage", e => {
-    if (e.key !== key) return;
+  if (isCurrent(stored)) apply(stored.granted, false, stored.expires);
+  // The dialog links here so a first-time visitor can read the policy before choosing.
+  else if (!["/privacy", "/privacy.php"].includes(location.pathname)) show();
+  const syncConsent = () => {
     const value = read();
-    if (!value || !value.granted || value.expires <= Date.now()) { if (loaded) location.reload(); }
-    else apply(true, false);
+    if (isCurrent(value) && value.granted) {
+      if (!loaded) {
+        apply(true, false, value.expires);
+      } else {
+        expiresAt = value.expires;
+        checkExpiry();
+      }
+    } else if (loaded || isCurrent(value)) {
+      apply(false, false, isCurrent(value) ? value.expires : null);
+    } else {
+      expiresAt = null;
+      clearTimeout(expiryTimer);
+      if (!loaded && !banner && !["/privacy", "/privacy.php"].includes(location.pathname)) show();
+    }
+  };
+  window.addEventListener("storage", e => {
+    if (e.storageArea === localStorage && (e.key === key || e.key === null)) syncConsent();
   });
+  window.addEventListener("pageshow", e => { if (e.persisted) syncConsent(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkExpiry(); });
 })();

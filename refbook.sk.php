@@ -13,6 +13,7 @@ $quoteId = filter_input(
 );
 
 $record = null;
+$databaseUnavailable = false;
 
 if ($quoteId !== false && $quoteId !== null) {
     $db = sk_db();
@@ -31,16 +32,24 @@ if ($quoteId !== false && $quoteId !== null) {
             $stmt->bind_param('i', $quoteId);
             $stmt->execute();
             $result = $stmt->get_result();
-            $record = $result ? $result->fetch_assoc() : null;
+            $row = $result ? $result->fetch_assoc() : false;
+            $databaseUnavailable = $row === false;
+            $record = $row === false ? null : $row;
             $stmt->close();
         } catch (Throwable $exception) {
             error_log('sk.polascin.net: načítanie záznamu zlyhalo: ' . $exception->getMessage());
             $record = null;
+            $databaseUnavailable = true;
         }
+    } else {
+        $databaseUnavailable = true;
     }
 }
 
-if ($record === null) {
+if ($databaseUnavailable) {
+    http_response_code(503);
+    header('Retry-After: 60');
+} elseif ($record === null) {
     http_response_code(404);
 }
 
@@ -58,15 +67,18 @@ $richText = static function (mixed $value): string {
     return preg_replace('#<\s*(/?)\s*(em|i|strong|b|br)\b[^>]*>#i', '<$1$2>', $allowed) ?? '';
 };
 
-$pageTitle = 'Kniha, z ktorej je citát (sk.polascin.net)';
-$pageDescription = 'Ľubomír Polaščín: kniha, z ktorej je citát, stránka v slovenskom jazyku.';
+$unavailableTitle = $databaseUnavailable ? 'Citát je dočasne nedostupný' : 'Citát sa nenašiel';
+$unavailableDescription = $databaseUnavailable ? 'Skúste stránku načítať o chvíľu.' : 'Skontrolujte číslo citátu v adrese.';
+$pageTitle = ($record === null ? $unavailableTitle : 'Citát') . ' (sk.polascin.net)';
+$pageDescription = $unavailableDescription;
+$bookTitle = trim((string) ($record['title'] ?? ''));
+$bookAuthors = trim((string) ($record['authors'] ?? ''));
 $quoteLang = '';
 if (is_array($record)) {
     $authorName = trim((string) ($record['author'] ?? ''));
     $quoteText = preg_replace('/\s+/u', ' ', trim((string) ($record['quote'] ?? ''))) ?? '';
-    $snippet = function_exists('mb_substr')
-        ? mb_substr($quoteText, 0, 90, 'UTF-8')
-        : substr($quoteText, 0, 90);
+    preg_match('/^.{0,90}/us', $quoteText, $match);
+    $snippet = $match[0] ?? '';
     if ($snippet !== $quoteText) {
         $snippet .= '…';
     }
@@ -110,7 +122,7 @@ $quotePageUrl = is_array($record)
 
 	<meta charset="utf-8">
 
-  <?php require "./blocks/favicon.php"; ?>
+  <?php require __DIR__ . "/blocks/favicon.php"; ?>
 
   <meta name="date" content="<?php echo htmlspecialchars(date('c', (int) @filemtime(__FILE__)), ENT_QUOTES, 'UTF-8'); ?>">
 	<meta name="description" content="<?= $esc($pageDescription) ?>">
@@ -162,11 +174,10 @@ $quotePageUrl = is_array($record)
             'name' => $authorNameLd,
         ];
     }
-    $bookTitleLd = trim((string) ($record['title'] ?? ''));
-    if ($bookTitleLd !== '') {
+    if ($bookTitle !== '') {
         $bookLd = [
             '@type' => 'Book',
-            'name' => $bookTitleLd,
+            'name' => $bookTitle,
         ];
         // Schema.org isbn: strip DB "ISBN " label; emit only valid ISBN-10/13.
         // Code-side only (DB row stays user-gated): if digits are 14 and the first
@@ -243,7 +254,7 @@ $quotePageUrl = is_array($record)
                 'name' => $pageTitle,
                 'description' => $pageDescription,
                 'inLanguage' => 'sk',
-                'dateModified' => gmdate('Y-m-d', (int) @filemtime(__FILE__)),
+                'dateModified' => date('Y-m-d', (int) @filemtime(__FILE__)),
                 'isPartOf' => ['@id' => 'https://sk.polascin.net/#website'],
                 'mainEntity' => ['@id' => $quotePageUrl . '#quotation'],
                 'breadcrumb' => ['@id' => $quotePageUrl . '#breadcrumb'],
@@ -289,19 +300,19 @@ $quotePageUrl = is_array($record)
 
 <hr>
 
-<?php require "./blocks/intersection.sk.php"; ?>
+<?php require __DIR__ . "/blocks/intersection.sk.php"; ?>
 
 <hr>
 
 <main id="obsah" tabindex="-1" aria-label="Hlavný obsah">
 
-<?php require "./blocks/current.sk.php"; ?>
+<?php require __DIR__ . "/blocks/current.sk.php"; ?>
 
 <hr>
 
 <br><br><br>
 
-<?php require "./blocks/pixbanner.php"; ?>
+<?php require __DIR__ . "/blocks/pixbanner.php"; ?>
 
 <br><br>
 
@@ -310,17 +321,20 @@ $quotePageUrl = is_array($record)
 	require __DIR__ . '/blocks/breadcrumb.sk.php';
 } ?>
 
-<div class="refbook-card" style="display: inline-table; border: solid thin grey; padding: 3em; background-color: ghostwhite; width: 80%; text-align: left;">
+<div class="refbook-card">
 
 <?php if ($record === null) { ?>
 
-	<div><em>Citát sa nenašiel.</em></div>
-	<br>
-	<div><em>Záznam s takýmto číslom neexistuje alebo momentálne nie je dostupný.</em></div>
+	<h1><?= $esc($unavailableTitle) ?></h1>
+	<p><?= $esc($unavailableDescription) ?></p>
 
 <?php } else { ?>
 
-	<div><em>Citát</em></div>
+	<?php if ($bookTitle === '') { ?>
+		<h1>Citát</h1>
+	<?php } else { ?>
+		<div><em>Citát</em></div>
+	<?php } ?>
 	<br>
 	<blockquote class="quotebox" style="display: block; width: auto; margin: 0; text-align: left;"<?= $quoteLang !== '' ? ' lang="' . $esc($quoteLang) . '"' : '' ?> cite="<?= $esc($quotePageUrl) ?>">
 		<p class="quote" style="margin: 0;"><?= $esc($record['quote']) ?></p>
@@ -331,14 +345,16 @@ $quotePageUrl = is_array($record)
 	</blockquote>
 	<br>
 
-	<?php if ($record['title'] !== null) { ?>
+	<?php if ($bookTitle !== '') { ?>
 
 		<div>
 			<em>Našiel som na strane <strong><?= $esc($record['bookpage']) ?></strong> v knihe</em>
 		</div>
 		<br>
-		<h1><cite><?= $esc($record['title']) ?></cite></h1>
-		<h2><?= $esc($record['authors']) ?></h2>
+		<h1><cite><?= $esc($bookTitle) ?></cite></h1>
+		<?php if ($bookAuthors !== '') { ?>
+			<h2><?= $esc($bookAuthors) ?></h2>
+		<?php } ?>
 		<div>Jazyk textu knihy: <?= $esc($record['lang']) ?></div>
 		<div><?= $richText($record['translation']) ?></div>
 		<div><?= $richText($record['copyright']) ?></div>
@@ -348,13 +364,7 @@ $quotePageUrl = is_array($record)
 
 	<?php } else { ?>
 
-		<div>
-			<em>
-				Neviem, kde som našiel.
-				<br>
-				K citátu nie je priradená žiadna kniha ani iný zdroj, kde by som ten citát našiel.
-			</em>
-		</div>
+		<p><em>Bibliografický údaj o knihe nie je k dispozícii.</em></p>
 
 	<?php } ?>
 
@@ -370,7 +380,7 @@ $quotePageUrl = is_array($record)
 
 </main>
 
-<?php require "./blocks/footer.sk.php"; ?>
+<?php require __DIR__ . "/blocks/footer.sk.php"; ?>
 
 </body>
 

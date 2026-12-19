@@ -23,20 +23,38 @@ try {
     );
     $stmt->execute();
     $result = $stmt->get_result();
-    $row = $result ? $result->fetch_assoc() : null;
+    $row = null;
+    if ($result instanceof mysqli_result) {
+        $fetched = $result->fetch_assoc();
+        if ($fetched === false) {
+            error_log('sk.polascin.net: čítanie riadka citátu zlyhalo');
+        } elseif (is_array($fetched)) {
+            $row = $fetched;
+        }
+    } else {
+        error_log('sk.polascin.net: výsledok dotazu na citát nie je dostupný');
+    }
     $stmt->close();
 } catch (Throwable $exception) {
     error_log('sk.polascin.net: načítanie citátu zlyhalo: ' . $exception->getMessage());
     $row = null;
 }
 
-if ($row === null) {
+$quoteId = filter_var(
+    is_array($row) ? ($row['quote_id'] ?? null) : null,
+    FILTER_VALIDATE_INT,
+    ['options' => ['min_range' => 1]]
+);
+if (!is_array($row) || $quoteId === false) {
+    if (is_array($row)) {
+        error_log('sk.polascin.net: citát nemá platné číslo');
+    }
     echo "<div class='quotebox'><div class='source'>Citát momentálne nie je dostupný.</div></div>";
 
     return;
 }
 
-$url = 'https://sk.polascin.net/refbook.sk.php?data=' . urlencode((string) $row['quote_id']);
+$url = 'https://sk.polascin.net/refbook.sk.php?data=' . $quoteId;
 
 $esc = static fn (mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 

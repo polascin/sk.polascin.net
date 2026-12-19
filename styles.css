@@ -1,4 +1,10 @@
 /* Shared site stylesheet (index, privacy, terms, refbook). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   font-family: system-ui;
   background-color: white;
@@ -7,6 +13,17 @@ body {
   margin-right: auto;
   text-align: center;
 }
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+iframe {
+  max-width: 100%;
+}
+
+
 
 .skip-link {
   position: absolute;
@@ -56,6 +73,14 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+nav.site-family a:link,
+nav.site-family a:visited {
+  display: inline-block;
+  padding: 0.55em 0.15em;
+  min-height: 44px;
+  text-decoration: underline;
+}
+
 .clearfix::after {
   content: "";
   clear: both;
@@ -73,19 +98,25 @@ a:focus-visible {
   text-align: left;
   border: solid thin gray;
   padding: 1em;
+  overflow-wrap: break-word;
 }
 
 img.imgpromo {
   height: 3em;
+  min-height: 44px;
   width: auto;
+  min-width: 44px;
+  max-width: 100%;
   margin: 0.3em;
   border-style: none;
+  object-fit: contain;
 }
 
 .promosection {
   margin-top: 1.6em;
   font-style: italic;
   font-size: small;
+  color: #333;
 }
 
 hr.promohr {
@@ -96,7 +127,9 @@ hr.promohr {
 
 .quotebox {
   font-family: sans-serif;
-  display: inline-table;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   border: solid thin gray;
   padding: 1em;
   background-color: snow;
@@ -123,31 +156,32 @@ a.quote-link cite {
 .quote {
   font-weight: bold;
   font-size: large;
-  color: gray;
+  color: #666;
 }
 
 .author {
   text-align: right;
   font-style: italic;
-  color: gray;
+  color: #666;
 }
 
 .source {
   text-align: right;
   font-style: italic;
   font-size: small;
-  color: silver;
+  color: #666;
 }
 /* Právne stránky (privacy.php, terms.php) */
 .legal {
   text-align: justify;
   line-height: 1.6;
   padding: 1.5em;
+  overflow-wrap: break-word;
 }
 
 .legal h1 {
   font-size: 1.8em;
-  color: gray;
+  color: #333;
   font-style: italic;
   text-align: center;
   margin-top: 0;
@@ -178,9 +212,31 @@ a.quote-link cite {
 
 .legal-updated {
   text-align: center;
-  color: gray;
+  color: #666;
   font-size: small;
   margin-bottom: 2em;
+}
+
+.legal a {
+  text-decoration: underline;
+}
+
+.info a {
+  text-decoration: underline;
+}
+
+.refbook-card {
+  display: block;
+  overflow-wrap: anywhere;
+  border: solid thin grey;
+  padding: clamp(1em, 3vw, 3em);
+  background-color: ghostwhite;
+  width: 100%;
+  max-width: 52rem;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+  overflow-wrap: break-word;
 }
 
 .legal-box {
@@ -262,7 +318,11 @@ a.quote-link cite {
 }
 
 .legal-nav a {
-  margin: 0 0.6em;
+  display: inline-block;
+  margin: 0 0.35em;
+  padding: 0.65em 0.35em;
+  min-height: 44px;
+  line-height: 1.4;
   text-decoration: underline;
 }
 

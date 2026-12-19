@@ -2,7 +2,7 @@
 
 	<img src="/weblogo/ordinacia.jpg" alt="Ordinácia" width="1024" height="1024" style="float: left; width: 30%; height: auto; margin-right: 1em;" loading="lazy" decoding="async">
 
-	<h2 style="color: gray; font-style: italic;">O mne</h2>
+	<h2 style="color: #333; font-style: italic;">O mne</h2>
 
 	<div style="font-size: 2em; font-weight: bold; font-variant: small-caps;">
 		<a href="https://sk.polascin.net/" target="_parent" title="Ľubomír Polaščín">Ľubomír Polaščín</a>
@@ -11,14 +11,14 @@
 	<hr>
 
 	<div style="background-color: ghostwhite; display: table;">
-		<span style="font-style: italic; color: gray; display: block;">Kontakty</span>
-		<span style="font-size: small; font-style: italic; color: gray;">E-Mail: </span>
+		<span style="font-style: italic; color: #333; display: block;">Kontakty</span>
+		<span style="font-size: small; font-style: italic; color: #333;">E-mail: </span>
 		&nbsp;
 		<a href="mailto:lubomir@polascin.net" title="Pošli e-mail">
 			<strong>lubomir@polascin.net</strong>
 		</a>
 		<br>
-		<span style="font-size: small; font-style: italic; color: gray;">Web: </span>
+		<span style="font-size: small; font-style: italic; color: #333;">Web: </span>
 		&nbsp;&nbsp;&nbsp;
 		<a href="https://sk.polascin.net/" target="_self" title="sk.polascin.net">
 			<strong>sk.polascin.net</strong>
@@ -30,7 +30,7 @@
 			<strong>&nbsp;|&nbsp;polascin.net</strong>
 		</a>
 		<br>
-		<span style="font-size: 0.6em; color: gray;">
+		<span style="font-size: 0.875em; color: #333;">
 			Oceňujem, že ma telefonicky nekontaktujete,
 			ak nepatríte do môjho osobného alebo pracovného okruhu.
 			Úctivo ďakujem.
@@ -75,7 +75,7 @@
 	<hr>
 
 	<div>
-		<a href="https://www.amazon.com/stores/author/B07PN436VJ/about?ingress=0&visitId=c86fef74-be71-4951-8486-08f60b67d802&store_ref=ap_rdr&linkCode=ll2&tag=mobile0f21130-20&linkId=4e84ad9ae239b52e2b33aaadfb5a7ff8&language=en_US&ref_=as_li_ss_tl" target="_blank" title="Autorská stránka na Amazone (EN)" rel="noopener noreferrer">
+		<a href="https://www.amazon.com/stores/author/B07PN436VJ/about?ingress=0&amp;visitId=c86fef74-be71-4951-8486-08f60b67d802&amp;store_ref=ap_rdr&amp;linkCode=ll2&amp;tag=mobile0f21130-20&amp;linkId=4e84ad9ae239b52e2b33aaadfb5a7ff8&amp;language=en_US&amp;ref_=as_li_ss_tl" target="_blank" title="Autorská stránka na Amazone (EN)" rel="noopener noreferrer">
 			<em>Autorská stránka Ľubomíra Polaščína na <strong>Amazone</strong> v angličtine.</em>
 		</a>
 	</div>

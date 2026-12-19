@@ -1,3 +1,22 @@
+<?php
+// Dátum úpravy berie aj vkladané bloky a texty, nie len tento súbor.
+// files/lipton-tx.html sa na úvodnú stránku nevkladá.
+$skPageMtime = (int) @filemtime(__FILE__);
+$skMtimeCandidates = array_merge(
+    glob(__DIR__ . '/blocks/*.php') ?: [],
+    glob(__DIR__ . '/files/*.html') ?: [],
+    [__DIR__ . '/styles.css']
+);
+foreach ($skMtimeCandidates as $skIncluded) {
+    if (str_ends_with($skIncluded, 'lipton-tx.html')) {
+        continue;
+    }
+    $skPageMtime = max($skPageMtime, (int) @filemtime($skIncluded));
+}
+$skPageMtimeIso = htmlspecialchars(date('c', $skPageMtime), ENT_QUOTES, 'UTF-8');
+// Kalendárny deň je v časovom pásme servera, rovnako ako dátum v pätičke.
+$skPageMtimeDay = htmlspecialchars(date('Y-m-d', $skPageMtime), ENT_QUOTES, 'UTF-8');
+?>
 <!DOCTYPE html>
 
 <html lang="sk">
@@ -7,9 +26,9 @@
 
 	<meta charset="utf-8">
 
-  <?php require "./blocks/favicon.php"; ?>
+  <?php require __DIR__ . "/blocks/favicon.php"; ?>
 
-  <meta name="date" content="<?php echo htmlspecialchars(date('c', (int) @filemtime(__FILE__)), ENT_QUOTES, 'UTF-8'); ?>">
+  <meta name="date" content="<?= $skPageMtimeIso ?>">
 	<meta name="description" content="MUDr. Ľubomír Polaščín, nefrológ a internista: slovenské webové sídlo, odborné texty o dialýze, transplantácii obličiek a nefrológii, kontakty a odkazy.">
   <meta name="copyright" content="Ľubomír Polaščín">
 	<meta name="keywords" content="Ľubomír Polaščín,Ľubomír,Polaščín,nefrológ,internista,nefrológia,dialýza,interná medicína,medicína,vnútorné lekárstvo,lekárstvo">
@@ -36,7 +55,7 @@
   <meta property="og:image:width" content="400">
   <meta property="og:image:height" content="400">
   <meta property="og:image:alt" content="Fotografia Ľubomíra Polaščína">
-  <meta property="og:updated_time" content="<?php echo htmlspecialchars(date('c', (int) @filemtime(__FILE__)), ENT_QUOTES, 'UTF-8'); ?>">
+  <meta property="og:updated_time" content="<?= $skPageMtimeIso ?>">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Ľubomír Polaščín (webové sídlo)">
   <meta name="twitter:description" content="MUDr. Ľubomír Polaščín, nefrológ a internista: dialýza, transplantácia obličiek a nefrológia.">
@@ -62,7 +81,7 @@
         "url": "https://sk.polascin.net/",
         "name": "Ľubomír Polaščín (webové sídlo)",
         "inLanguage": "sk",
-        "dateModified": "<?php echo htmlspecialchars(gmdate('Y-m-d', (int) @filemtime(__FILE__)), ENT_QUOTES, 'UTF-8'); ?>",
+        "dateModified": "<?= $skPageMtimeDay ?>",
         "isPartOf": { "@id": "https://sk.polascin.net/#website" },
         "about": { "@id": "https://sk.polascin.net/#person" },
         "mainEntity": { "@id": "https://sk.polascin.net/#person" }
@@ -103,53 +122,53 @@
 
 <hr>
 
-<?php require "./blocks/intersection.sk.php"; ?>
+<?php require __DIR__ . "/blocks/intersection.sk.php"; ?>
 
 <hr>
 
 <main id="obsah" tabindex="-1" aria-label="Hlavný obsah">
 
-<?php require "./blocks/current.sk.php"; ?>
+<?php require __DIR__ . "/blocks/current.sk.php"; ?>
 
 <hr>
 
-<?php require "./blocks/intro.sk.php"; ?>
+<?php require __DIR__ . "/blocks/intro.sk.php"; ?>
 
 <br>
 
-<?php require "./blocks/pixbanner.php"; ?>
+<?php require __DIR__ . "/blocks/pixbanner.php"; ?>
 
 <br><br>
 
-<?php require "./blocks/info.sk.php"; ?>
+<?php require __DIR__ . "/blocks/info.sk.php"; ?>
 
 <hr>
 
 <br><br><br><br>
 
-<?php include "./blocks/promo.sk.php"; ?>
+<?php include __DIR__ . "/blocks/promo.sk.php"; ?>
 
 <br><br><br><br>
 
-<?php include "./blocks/promotions.sk.php"; ?>
+<?php include __DIR__ . "/blocks/promotions.sk.php"; ?>
 
 <br><br><br><br><br>
 
-<?php require "./blocks/bio.sk.php"; ?>
+<?php require __DIR__ . "/blocks/bio.sk.php"; ?>
 
 <br>
 
-<?php require "./blocks/pixbanner.php"; ?>
+<?php require __DIR__ . "/blocks/pixbanner.php"; ?>
 
 <br><br><br><br><br>
 
-<?php include "./blocks/affiliate.sk.php"; ?>
+<?php include __DIR__ . "/blocks/affiliate.sk.php"; ?>
 
 </main>
 
 <br><br>
 
-<?php require "./blocks/footer.sk.php"; ?>
+<?php require __DIR__ . "/blocks/footer.sk.php"; ?>
 
 </body>
 

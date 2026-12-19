@@ -23,6 +23,27 @@ Stiahne `phpstan.phar` + `php-cs-fixer.phar` do `tools/` a vygeneruje
 
 `-Fix` bez `-AllowRenormalize` sa odmietne: na Windows je diff často len CRLF→LF.
 
+## Kontrola živých odkazov na Linuxe
+
+`python3 tools/check-links.py` vykreslí verejné PHP stránky aj z iného pracovného
+adresára, z úvodnej stránky na produkcii načíta odkaz na zobrazený citát a overí
+kanonickú adresu na stránke citátu. Do kontroly pridá aj ciele zo sitemap, atribúty `cite`, ikony a štartovaciu adresu z webového manifestu a odkaz na
+ochranu súkromia v nastaveniach analytiky.
+Vyžaduje PHP CLI, Python 3 a curl. Kontroluje miestne súbory a kotvy, číselný
+parameter odkazov na citáty, alternatívne texty obrázkov a bezpečné otváranie
+odkazov. Pri odkazoch na vlastný web, externých adresách a cieľoch zo sitemap
+sleduje presmerovania. Zahrnie aj obrázky pre sociálne siete. Vlastný cieľ
+alebo cieľ zo sitemap mimo 2xx, externý HTTP 404 či 410 a chyba miestneho
+odkazu ukončia kontrolu s kódom 1. Ostatné externé odpovede posúď samostatne.
+
+`node --test tools/test-clarity.cjs` overí načítanie analytiky po súhlase,
+odvolanie v inej karte, uplynutie súhlasu aj odmietnutia v otvorenej karte,
+nečitateľnú sprostredkujúcu adresu, zrušenie dialógu a umiestnenie nastavení v pätičke stránky.
+
+`python3 tools/test-refbook.py` overí HTTP stavy 200, 404 a 503 na lokálnom
+PHP serveri so syntetickými odpoveďami databázy. Kontroluje aj titulky a nadpisy chybových stránok a údaje
+JSON-LD pri chýbajúcom či prázdnom názve knihy. Nepotrebuje prihlasovacie údaje.
+
 ## Produkčný smoke (plný browser UA)
 
 ```powershell
@@ -32,7 +53,7 @@ Stiahne `phpstan.phar` + `php-cs-fixer.phar` do `tools/` a vygeneruje
 Kontroluje 200 / 301 / 403 / 404 a **509** na `/.github` (OpenResty edge,
 nie chyba `.htaccess`). Na GET `/` overí aj CORP / CSP / nosniff / Referrer-Policy,
 počet `kidneybiopsy.en.jpg` (2 strips) a root-absolútne `/styles.css` + `/docs/mel.pdf`.
-Na `privacy.php` / `terms.php` overí krížové odkazy (`/terms`, `/privacy`, `/refbook.sk.php`).
+Na `privacy.php` / `terms.php` overí krížové odkazy (`/terms`, `/privacy`) a odkaz na citát na úvodnej stránke (`/#citat`).
 Na `refbook.sk.php?data=1` overí dynamický `<title>` / description, `/styles.css`,
 `rel=canonical`; pri `?data=abc` (404) generický title bez canonical. Skip-link
 outline `#6a0dad` a `Cache-Control max-age` idú cez versioned `/styles.css?v=`
@@ -75,10 +96,9 @@ na home/privacy/terms/refbook, `og:image:type` `image/jpeg`, focus outline Clari
 `Allow: /docs/mel.pdf` pri `Disallow: /docs/`, RFC 9116
 `/.well-known/security.txt` (HTTP `/security.txt` → 403; `Contact: mailto:lubomir@polascin.net`,
 `text/plain`), vlastnú `404.php` cez `ErrorDocument 404` (UTF-8, noindex), a verziovaný
-`clarity-consent.js` s `aria-modal`, Escape, focus trap, `aria-describedby` /
-`aria-expanded`, `data-css-v` pre cache-bust CSS a obnovenie focusu na tlačidlo
-nastavení po Allow/Decline, keď dialóg otvorili nastavenia: `returnToSettings`
-pred `closeBanner()`, `settings.focus()` len na vetve bez `location.reload()`).
+`clarity-consent.js` s natívnym dialógom, obsluhou udalosti `cancel`,
+prístupným názvom a opisom a verziovaným CSS. Správanie pri stlačení Escape
+a návrat zamerania na tlačidlo nastavení overuje `tools/test-clarity.cjs`.
 Súbor `smoke-prod.ps1` musí ostať UTF-8 s BOM
 (Windows PowerShell 5.1 + slovenské znaky). Skrátený UA → 466.
 Detaily: `docs/manual-steps-clarity-and-polascin-sk.md` sekcia C.

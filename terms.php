@@ -7,7 +7,7 @@
 
 	<meta charset="utf-8">
 
-  <?php require "./blocks/favicon.php"; ?>
+  <?php require __DIR__ . "/blocks/favicon.php"; ?>
 
   <meta name="date" content="<?php echo htmlspecialchars(date('c', (int) @filemtime(__FILE__)), ENT_QUOTES, 'UTF-8'); ?>">
 	<meta name="description" content="Podmienky používania webového sídla sk.polascin.net vrátane zdravotného zrieknutia sa zodpovednosti">
@@ -55,7 +55,7 @@
         "description": "Podmienky používania webového sídla sk.polascin.net vrátane zdravotného zrieknutia sa zodpovednosti",
         "inLanguage": "sk",
         "isPartOf": { "@id": "https://sk.polascin.net/#website" },
-        "dateModified": "<?php echo htmlspecialchars(gmdate('Y-m-d', (int) @filemtime(__FILE__)), ENT_QUOTES, 'UTF-8'); ?>",
+        "dateModified": "<?php echo htmlspecialchars(date('Y-m-d', (int) @filemtime(__FILE__)), ENT_QUOTES, 'UTF-8'); ?>",
         "breadcrumb": { "@id": "https://sk.polascin.net/terms.php#breadcrumb" }
       },
       {
@@ -91,7 +91,7 @@
 
 <hr>
 
-<?php require "./blocks/intersection.sk.php"; ?>
+<?php require __DIR__ . "/blocks/intersection.sk.php"; ?>
 
 <hr>
 
@@ -360,7 +360,7 @@
 
 <br>
 
-<?php require "./blocks/footer.sk.php"; ?>
+<?php require __DIR__ . "/blocks/footer.sk.php"; ?>
 
 </body>
 

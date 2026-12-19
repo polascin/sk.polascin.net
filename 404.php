@@ -14,7 +14,7 @@ header('Content-Type: text/html; charset=utf-8');
 
 	<meta charset="utf-8">
 
-  <?php require "./blocks/favicon.php"; ?>
+  <?php require __DIR__ . "/blocks/favicon.php"; ?>
 
   <meta name="description" content="Požadovaná stránka na sk.polascin.net neexistuje.">
   <meta name="copyright" content="Ľubomír Polaščín">
@@ -53,7 +53,7 @@ header('Content-Type: text/html; charset=utf-8');
 
 <hr>
 
-<?php require "./blocks/intersection.sk.php"; ?>
+<?php require __DIR__ . "/blocks/intersection.sk.php"; ?>
 
 <hr>
 
@@ -75,7 +75,7 @@ header('Content-Type: text/html; charset=utf-8');
 
 <br>
 
-<?php require "./blocks/footer.sk.php"; ?>
+<?php require __DIR__ . "/blocks/footer.sk.php"; ?>
 
 </body>
 

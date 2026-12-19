@@ -2,7 +2,7 @@
 $skPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $skAriaCurrent = ($skPath === '/' || $skPath === '/index.php') ? ' aria-current="page"' : '';
 ?>
-<nav aria-label="Súvisiace weby" style="text-align: center; color: gray; ">
+<nav class="site-family" aria-label="Súvisiace weby" style="text-align: center; color: #666; ">
 	<small>
 		&nbsp;
 		<a href="https://polascin.net/" target="_blank" title="Polascin.Net (EN)" hreflang="en" rel="noopener noreferrer">

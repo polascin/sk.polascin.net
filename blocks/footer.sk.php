@@ -54,17 +54,23 @@ $skTermsCurrent = in_array($skLegalPath, ['/terms', '/terms.php'], true) ? ' ari
 -->
 
 <!-- Last modification date in PHP -->
-<div style="color: gray; font-size: smaller;">
+<?php
+$skShownMtime = (isset($skPageMtime) && (int) $skPageMtime > 0) ? (int) $skPageMtime : (int) getlastmod();
+if ($skShownMtime < 1) {
+    $skShownMtime = time();
+}
+?>
+<div style="color: #666; font-size: smaller;">
 	<em>
 		Stránka naposledy upravená
-		<strong><?php echo date('j. n. Y H:i:s', getlastmod()); ?></strong>
-		<?php echo date(' T e', getlastmod()); ?>
-		GMT(UTC)<?php echo date('P', getlastmod()); ?>
+		<strong><?php echo date('j. n. Y H:i:s', $skShownMtime); ?></strong>
+		<?php echo date(' T e', $skShownMtime); ?>
+		GMT(UTC)<?php echo date('P', $skShownMtime); ?>
 	</em>
 </div>
 <!-- The End of the Last modification date in PHP -->
 
-<div style="color: silver; font-size: small; font-style: italic;">
+<div style="color: #666; font-size: small; font-style: italic;">
 	Vygenerované
 	<?php echo date('j. n. Y H:i:s O', time()); ?>
 </div>
@@ -117,13 +123,15 @@ $skTermsCurrent = in_array($skLegalPath, ['/terms', '/terms.php'], true) ? ' ari
 	</a>
 	<br>
 	<a href="https://www.distrowatch.com/" target="_blank" title="DistroWatch" rel="noopener noreferrer">
-		<img src="/weblogo/dwbanner.png" alt="DistroWatch" width="468" height="60" style="width: 300px; max-width: 50%; height: auto;" loading="lazy" decoding="async">
+		<img src="/weblogo/dwbanner.png" alt="DistroWatch" class="imgpromo" width="468" height="60" loading="lazy" decoding="async">
 	</a>
 	<div>and many others. I apologize for not mentioning them all ;-).</div>
 </div>
 
 <br><br><br>
 
-<script src="/js/clarity-consent.js?v=<?php echo (int) @filemtime(__DIR__ . '/../js/clarity-consent.js'); ?>" data-project="9bey9oyojd" data-paths="/,/index.php,/refbook.sk.php,/privacy.php,/terms.php,/privacy,/terms" data-privacy="/privacy" data-css-v="<?php echo (int) @filemtime(__DIR__ . '/../js/clarity-consent.css'); ?>"></script>
+<?php if ((http_response_code() ?: 200) === 200) { ?>
+<script src="/js/clarity-consent.js?v=<?php echo (int) @filemtime(__DIR__ . '/../js/clarity-consent.js'); ?>" data-project="9bey9oyojd" data-paths="/,/index.php,/refbook.sk.php,/privacy.php,/terms.php,/privacy,/terms" data-privacy="/privacy.php" data-css-v="<?php echo (int) @filemtime(__DIR__ . '/../js/clarity-consent.css'); ?>"></script>
+<?php } ?>
 
 </footer>

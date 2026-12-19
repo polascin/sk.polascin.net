@@ -510,23 +510,21 @@ try {
     # Clarity consent a11y: modal pattern (versioned script; bare path may be edge-cached).
     if ($probe.Body -match 'src="(/js/clarity-consent\.js\?v=\d+)"') {
         $consent = Get-PageProbe -Path $Matches[1] -UserAgent $ua
-        $hasModal = ($consent.Body -match 'aria-modal') -and ($consent.Body -match 'Escape')
-        $hasFocus = ($consent.Body -match 'aria-describedby') -and ($consent.Body -match 'aria-expanded') -and ($consent.Body -match 'e\.key !== "Tab"')
+        $hasModal = ($consent.Body -match 'createElement\("dialog"\)') -and
+            ($consent.Body -match '\.showModal\(\)') -and ($consent.Body -match 'addEventListener\("cancel"')
+        $hasLabels = ($consent.Body -match 'aria-labelledby') -and
+            ($consent.Body -match 'aria-describedby') -and ($consent.Body -match 'aria-expanded')
         $hasCssV = ($consent.Body -match 'dataset\.cssV') -and ($consent.Body -match 'searchParams\.set\("v"')
-        # Apply-path restore: flag before closeBanner; settings.focus only on non-reload branch.
-        # Loose "settings.focus" alone matches Escape and would stay green with the bug.
-        $hasApplyRestore = ($consent.Body -match 'const returnToSettings = openedFromSettings') -and
-            ($consent.Body -match 'if \(loaded && persist\) \{\s*closeBanner\(\);\s*location\.reload\(\);\s*return;') -and
-            ($consent.Body -match 'if \(returnToSettings && document\.contains\(settings\)\) \{\s*settings\.focus\(\);')
-        if ($hasModal -and $hasFocus -and $hasCssV -and $hasApplyRestore) {
-            Write-Host 'OK clarity-consent.js modal a11y (Escape, focus trap, apply focus restore, css ?v=)' -ForegroundColor Green
+        # Interakciu s dialógom a obnovenie zamerania overuje tools/test-clarity.cjs.
+        if ($hasModal -and $hasLabels -and $hasCssV) {
+            Write-Host 'OK clarity-consent.js native modal, accessible labels and versioned CSS' -ForegroundColor Green
         } else {
-            Write-Host 'FAIL clarity-consent.js missing modal a11y/focus trap/apply restore/css versioning' -ForegroundColor Red
+            Write-Host 'FAIL clarity-consent.js missing native modal, accessible labels or versioned CSS' -ForegroundColor Red
             $failed++
         }
         if ($probe.Body -match 'data-css-v="(\d+)"') {
             $clarityCss = Get-PageProbe -Path ("/js/clarity-consent.css?v=" + $Matches[1]) -UserAgent $ua
-            $failed += Assert-BodyContains -Label 'clarity-consent.css' -Body $clarityCss.Body -Pattern 'focus-visible\{[^}]*#6a0dad' -OkMessage 'clarity-consent focus outline #6a0dad'
+            $failed += Assert-BodyContains -Label 'clarity-consent.css' -Body $clarityCss.Body -Pattern 'focus-visible\s*\{[^}]*#6a0dad' -OkMessage 'clarity-consent focus outline #6a0dad'
         } else {
             Write-Host 'FAIL home missing data-css-v for clarity-consent.css probe' -ForegroundColor Red
             $failed++
@@ -564,7 +562,7 @@ try {
     $privacy = Get-PageProbe -Path '/privacy.php' -UserAgent $ua
     $failed += Assert-BodyContains -Label 'privacy' -Body $privacy.Body -Pattern 'href="/styles\.css\?v=' -OkMessage 'privacy stylesheet /styles.css'
     $failed += Assert-BodyContains -Label 'privacy' -Body $privacy.Body -Pattern 'href="/terms"[^>]*title="Podmienky používania webového sídla"' -OkMessage 'privacy link /terms with title'
-    $failed += Assert-BodyContains -Label 'privacy' -Body $privacy.Body -Pattern 'href="/refbook\.sk\.php"[^>]*title="Citát dňa a bibliografia"' -OkMessage 'privacy link /refbook.sk.php with title'
+    $failed += Assert-BodyContains -Label 'privacy' -Body $privacy.Body -Pattern 'href="/#citat"' -OkMessage 'privacy links to the homepage quote'
     $failed += Assert-BodyContains -Label 'privacy' -Body $privacy.Body -Pattern 'href="https://sk\.polascin\.net/"[^>]*title="Úvodná stránka sk\.polascin\.net"' -OkMessage 'privacy site link title'
     $failed += Assert-BodyContains -Label 'privacy' -Body $privacy.Body -Pattern 'href="https://privacy\.microsoft\.com/privacystatement"[^>]*target="_blank"[^>]*rel="noopener noreferrer"[^>]*title="Vyhlásenie Microsoft o ochrane osobných údajov"' -OkMessage 'privacy Microsoft statement blank+noopener+title'
     $failed += Assert-BodyContains -Label 'privacy' -Body $privacy.Body -Pattern 'href="https://learn\.microsoft\.com/en-us/clarity/setup-and-installation/clarity-cookies"[^>]*target="_blank"[^>]*rel="noopener noreferrer"[^>]*title="Dokumentácia cookies Microsoft Clarity \(EN\)"' -OkMessage 'privacy Clarity cookies blank+noopener+title'

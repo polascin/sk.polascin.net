@@ -45,7 +45,7 @@
 			<small>https://<strong>nephrosite.polascin.net</strong>/</small>
 		</a>
 		<hr class="promohr">
-		<a href="https://www.amazon.com/stores/Lubomir-Polascin/author/B07PN436VJ?store_ref=ap_rdr&isDramIntegrated=true&shoppingPortalEnabled=true&linkCode=ll2&tag=mobile0f21130-20&linkId=857497f66a358285c30f667879e75f8e&language=en_US&ref_=as_li_ss_tl" target="_blank" title="Moje knihy na Amazone" rel="noopener noreferrer">
+		<a href="https://www.amazon.com/stores/Lubomir-Polascin/author/B07PN436VJ?store_ref=ap_rdr&amp;isDramIntegrated=true&amp;shoppingPortalEnabled=true&amp;linkCode=ll2&amp;tag=mobile0f21130-20&amp;linkId=857497f66a358285c30f667879e75f8e&amp;language=en_US&amp;ref_=as_li_ss_tl" target="_blank" title="Moje knihy na Amazone" rel="noopener noreferrer">
 			<h2 style="border-block-end-color: gray; border-style: solid; border-width: thin; background-color: ghostwhite;">
 				Moje knihy na Amazone
 			</h2>
@@ -80,6 +80,8 @@
 	</div>
 </div>
 <br>
-<?php require "./blocks/quote.sk.php"; ?>
+<div id="citat">
+<?php require __DIR__ . "/quote.sk.php"; ?>
+</div>
 <br><br>
 <hr>

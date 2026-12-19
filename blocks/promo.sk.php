@@ -9,9 +9,9 @@
 <br><br><br>
 
 
-<div style="display: inline-table; color: silver; border: solid medium gray; padding: 1em;">
+<div style="display: inline-table; color: #333; border: solid medium #666; padding: 1em;">
 
-<div style="font-style: italic; font-stretch: expanded; color: gray;">Zaujímavé a užitočné webové odkazy</div>
+<div style="font-style: italic; font-stretch: expanded; color: #333;">Zaujímavé a užitočné webové odkazy</div>
 
 <div class="promosection">Nefrologické spoločnosti, organizácie a asociácie</div>
 
@@ -41,14 +41,14 @@
 
 <a href="https://www.nephrologie.at/" target="_blank" title="Österreichische Gesellschaft für Nephrologie" lang="de" rel="noopener noreferrer">
 	<img src="/weblogo/oegfn-logo.svg" alt="OEGfN" class="imgpromo" loading="lazy" decoding="async" width="212" height="295">
-	<img src="/weblogo/oegn-logo.svg" alt="OEGfN" class="imgpromo" loading="lazy" decoding="async" width="645" height="295">
+	<img src="/weblogo/oegn-logo.svg" alt="" class="imgpromo" loading="lazy" decoding="async" width="645" height="295">
 </a>
 
 <a href="https://www.dgfn.eu/" target="_blank" title="Deutsche Gesellschaft für Nephrologie" lang="de" rel="noopener noreferrer">
 	<img src="/weblogo/dgfn-logo.svg" alt="DGfN" class="imgpromo" loading="lazy" decoding="async" width="778" height="229">
 </a>
 
-<a href="https://www.sinitaly.org/" target="_blank" title="La Società Italiana di Nefrologia (SIN)" lang="it" rel="noopener noreferrer">
+<a href="https://sinitaly.org/" target="_blank" title="La Società Italiana di Nefrologia (SIN)" lang="it" rel="noopener noreferrer">
 	<img src="/weblogo/logo-sin.png" alt="SIN" class="imgpromo" loading="lazy" decoding="async" width="250" height="150">
 </a>
 
@@ -73,7 +73,7 @@
 </a>
 
 <a href="https://www.csnscn.ca/" target="_blank" title="Canadian Society of Nephrology Société canadienne de néphrologie" lang="en" rel="noopener noreferrer">
-	<img src="/weblogo/cans-logo.png" alt="CANS" class="imgpromo" loading="lazy" decoding="async" width="268" height="63">
+	<img src="/weblogo/cans-logo.png" alt="Canadian Society of Nephrology" class="imgpromo" loading="lazy" decoding="async" width="268" height="63">
 </a>
 
 <a href="https://www.worldkidneyday.org/" target="_blank" title="World Kidney Day" lang="en" rel="noopener noreferrer">
@@ -189,15 +189,15 @@
 
 <a href="https://www.dovera.sk/" target="_blank" title="Dôvera - zdravotná poisťovňa" lang="sk" rel="noopener noreferrer">
 	<img src="/weblogo/dovera-logo.svg" alt="Dôvera - zdravotná poisťovňa" class="imgpromo" loading="lazy" decoding="async" width="141" height="32">
-</a>    
+</a>
 
 <a href="https://www.vszp.sk/" target="_blank" title="Všeobecná zdravotná poisťovňa" lang="sk" rel="noopener noreferrer">
 	<img src="/weblogo/vszp-logo.svg" alt="Všeobecná zdravotná poisťovňa" class="imgpromo" loading="lazy" decoding="async" width="47" height="60">
-</a>    
+</a>
 
 <a href="https://www.union.sk/" target="_blank" title="Union zdravotná poisťovňa" lang="sk" rel="noopener noreferrer">
 	<img src="/weblogo/union-logo.svg" alt="Union zdravotná poisťovňa" class="imgpromo" loading="lazy" decoding="async" width="150" height="52">
-</a>    
+</a>
 
 <hr class="promohr">
 
@@ -205,23 +205,23 @@
 
 <a href="https://www.slovensko.sk/" target="_blank" title="Ústredný portál verejnej správy" lang="sk" rel="noopener noreferrer">
 	<img src="/weblogo/svk-logo.png" alt="SLOVENSKO.sk" class="imgpromo" loading="lazy" decoding="async" width="630" height="221">
-</a>    
+</a>
 
 <a href="https://www.nczisk.sk/" target="_blank" title="Národné centrum zdravotníckych informácií" lang="sk" rel="noopener noreferrer">
 	<img src="/weblogo/nczi-logo.png" alt="NCZI" class="imgpromo" loading="lazy" decoding="async" width="192" height="69">
-</a>	    
+</a>
 
 <a href="https://www.health.gov.sk/" target="_blank" title="Ministerstvo zdravotníctva Slovenskej republiky" lang="sk" rel="noopener noreferrer">
 	<img src="/weblogo/logo-mzsr.gif" alt="MZSR" class="imgpromo" loading="lazy" decoding="async" width="286" height="75">
-</a>    
+</a>
 
 <a href="https://www.udzs-sk.sk/" target="_blank" title="Úrad pre dohľad nad zdravotnou starostlivosťou" lang="sk" rel="noopener noreferrer">
 	<img src="/weblogo/udzs-logo.png" alt="ÚDZS" class="imgpromo" loading="lazy" decoding="async" width="282" height="195">
-</a>		    
+</a>
 
 <a href="https://www.uvzsr.sk/" target="_blank" title="Úrad verejného zdravotníctva Slovenskej republiky" lang="sk" rel="noopener noreferrer">
 	<img src="/weblogo/uvzsr-logo.png" alt="ÚVZSR" class="imgpromo" loading="lazy" decoding="async" width="811" height="154">
-</a>    
+</a>
 
 <a href="https://www.e-vuc.sk/" target="_blank" title="eVÚC" lang="sk" rel="noopener noreferrer">
 	<img src="/weblogo/evuc-logo.png" alt="eVÚC" class="imgpromo" loading="lazy" decoding="async" width="178" height="49">
@@ -233,11 +233,11 @@
 
 <a href="https://www.un.org/" target="_blank" title="United Nations" lang="en" rel="noopener noreferrer">
 	<img src="/weblogo/un-logo.png" alt="UN" class="imgpromo" loading="lazy" decoding="async" width="102" height="86">
-</a>    
+</a>
 
 <a href="https://europa.eu/" target="_blank" title="European Union" lang="en" rel="noopener noreferrer">
 	<img src="/weblogo/logo-eu.svg" alt="EU" class="imgpromo" loading="lazy" decoding="async" width="66" height="44">
-</a>    
+</a>
 
 <a href="https://www.europarl.europa.eu/" target="_blank" title="European Parliament" lang="en" rel="noopener noreferrer">
 	<img src="/weblogo/ep-logo.png" alt="EP" class="imgpromo" loading="lazy" decoding="async" width="133" height="91">

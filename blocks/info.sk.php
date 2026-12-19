@@ -1,42 +1,42 @@
 <div class="info" style="text-align: justify;">
-	<?php require "./files/nefamb.html"; ?>
+	<?php require __DIR__ . "/../files/nefamb.html"; ?>
 </div>
 
 <br><br><br>
 
 <div class="info" style="text-align: justify; background-color: ivory;">
-	<?php require "./files/nefrologia.html"; ?>
+	<?php require __DIR__ . "/../files/nefrologia.html"; ?>
 </div>
 
 <br><br><br>
 
 <div class="info" style="text-align: justify; background-color: honeydew;">
-	<?php require "./files/dialyza.html"; ?>
+	<?php require __DIR__ . "/../files/dialyza.html"; ?>
 </div>
 
 <br><br><br>
 
 <div class="info" style="text-align: justify; background-color: lavenderblush;">
-	<?php require "./files/purifikacia.html"; ?>
+	<?php require __DIR__ . "/../files/purifikacia.html"; ?>
 </div>
 
 <br><br><br>
 
 <div class="info" style="text-align: justify; background-color: seashell;">
-	<?php require "./files/transplantacia.html"; ?>
+	<?php require __DIR__ . "/../files/transplantacia.html"; ?>
 </div>
 
 <br><br><br>
 
 <div class="info" style="text-align: justify; background-color: ghostwhite;">
-	<?php require "./files/usgo.html"; ?>
+	<?php require __DIR__ . "/../files/usgo.html"; ?>
 </div>
 
 <?php
 // Lipton TX nie je na homepage: HTML komentár by PHP require aj tak vykonal
 // a vložil celý článok do zdroja (prípadne rozbil komentár pri výskyte -->).
 // Súbor files/lipton-tx.html ostáva v repozitári na neskoršie použitie.
-// require "./files/lipton-tx.html";
+// require __DIR__ . "/../files/lipton-tx.html";
 ?>
 
 <br><br><br>

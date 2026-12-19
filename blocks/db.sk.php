@@ -26,6 +26,12 @@ if (!function_exists('sk_db')) {
         }
         $attempted = true;
 
+        if (!extension_loaded('mysqli')) {
+            error_log('sk.polascin.net: chýba rozšírenie mysqli');
+
+            return null;
+        }
+
         $config = null;
         $candidates = [
             dirname(__DIR__, 2) . '/db.config.php', // mimo document root
@@ -34,16 +40,35 @@ if (!function_exists('sk_db')) {
 
         foreach ($candidates as $path) {
             if (is_readable($path)) {
-                $loaded = require $path;
-                if (is_array($loaded)) {
-                    $config = $loaded;
+                try {
+                    $config = require $path;
+                } catch (Throwable) {
+                    error_log('sk.polascin.net: súbor db.config.php sa nepodarilo načítať');
+
+                    return null;
                 }
                 break;
             }
         }
 
-        if ($config === null) {
+        if (!is_array($config)
+            || !is_string($config['host'] ?? null)
+            || !is_string($config['user'] ?? null)
+            || !is_string($config['pass'] ?? null)
+            || !is_string($config['name'] ?? null)
+        ) {
             error_log('sk.polascin.net: chýba alebo je neplatný súbor db.config.php');
+
+            return null;
+        }
+
+        $port = filter_var(
+            $config['port'] ?? 0,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 0, 'max_range' => 65535]]
+        );
+        if ($port === false) {
+            error_log('sk.polascin.net: neplatný port v súbore db.config.php');
 
             return null;
         }
@@ -52,11 +77,11 @@ if (!function_exists('sk_db')) {
 
         try {
             $connection = new mysqli(
-                (string) $config['host'],
-                (string) $config['user'],
-                (string) $config['pass'],
-                (string) $config['name'],
-                (int) $config['port']
+                $config['host'],
+                $config['user'],
+                $config['pass'],
+                $config['name'],
+                $port
             );
             $connection->set_charset('utf8mb4');
             $db = $connection;

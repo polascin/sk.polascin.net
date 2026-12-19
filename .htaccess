@@ -66,7 +66,7 @@ ErrorDocument 404 /404.php
 <FilesMatch "^\.git">
     Require all denied
 </FilesMatch>
-<FilesMatch "\.(env|pem|key|p12|pfx|log|sql|bak)$">
+<FilesMatch "\.(env|pem|key|p12|pfx|log|sql|bak|pyc)$">
     Require all denied
 </FilesMatch>
 

@@ -7,7 +7,7 @@
 
 	<meta charset="utf-8">
 
-  <?php require "./blocks/favicon.php"; ?>
+  <?php require __DIR__ . "/blocks/favicon.php"; ?>
 
   <meta name="date" content="<?php echo htmlspecialchars(date('c', (int) @filemtime(__FILE__)), ENT_QUOTES, 'UTF-8'); ?>">
 	<meta name="description" content="Zásady ochrany osobných údajov (GDPR) webového sídla sk.polascin.net">
@@ -55,7 +55,7 @@
         "description": "Zásady ochrany osobných údajov (GDPR) webového sídla sk.polascin.net",
         "inLanguage": "sk",
         "isPartOf": { "@id": "https://sk.polascin.net/#website" },
-        "dateModified": "<?php echo htmlspecialchars(gmdate('Y-m-d', (int) @filemtime(__FILE__)), ENT_QUOTES, 'UTF-8'); ?>",
+        "dateModified": "<?php echo htmlspecialchars(date('Y-m-d', (int) @filemtime(__FILE__)), ENT_QUOTES, 'UTF-8'); ?>",
         "breadcrumb": { "@id": "https://sk.polascin.net/privacy.php#breadcrumb" }
       },
       {
@@ -91,7 +91,7 @@
 
 <hr>
 
-<?php require "./blocks/intersection.sk.php"; ?>
+<?php require __DIR__ . "/blocks/intersection.sk.php"; ?>
 
 <hr>
 
@@ -107,7 +107,7 @@
 	<h1>Ochrana osobných údajov</h1>
 
 	<p class="legal-updated">
-		<strong>Posledná aktualizácia: 1. novembra 2026</strong>
+		<strong>Posledná aktualizácia: 17. decembra 2026</strong>
 	</p>
 
 	<p>
@@ -230,8 +230,8 @@
 	<h3>3.3 Databáza citátov a bibliografických údajov</h3>
 
 	<p>
-		Stránka <a href="/refbook.sk.php" target="_self" title="Citát dňa a bibliografia">refbook.sk.php</a> zobrazuje
-		citáty a bibliografické údaje o knihách (názov, autori, jazyk, vydanie, ISBN)
+		Po kliknutí na zdroj v časti <a href="/#citat">Citát na úvodnej stránke</a> sa zobrazí citát
+		a dostupné bibliografické údaje o knihe (názov, autori, jazyk, vydanie, ISBN)
 		z databázy prevádzkovanej pre potreby tohto webového sídla. Ide o údaje
 		o publikáciách, nie o osobné údaje návštevníkov. O návštevníkoch sa do tejto
 		databázy nič nezapisuje.
@@ -239,8 +239,9 @@
 
 	<h2 id="cookies">4. Súbory cookie a lokálne úložisko</h2>
 
-	<p>Web ukladá vašu voľbu analytiky v lokálnom úložisku prehliadača na 180 dní. Bez výslovného súhlasu sa Microsoft Clarity nenačíta a nenastaví analytické cookies. Voľbu môžete kedykoľvek zmeniť tlačidlom Nastavenia analytiky v pätičke.</p>
+	<p>Web ukladá vašu voľbu analytiky v lokálnom úložisku prehliadača na 180 dní. Týka sa to súhlasu aj odmietnutia. Po uplynutí lehoty sa otázka zobrazí znova, aj keď karta zostane otvorená. Bez výslovného súhlasu sa Microsoft Clarity nenačíta a nenastaví analytické cookies. Voľbu môžete zmeniť tlačidlom Nastavenia analytiky. Tlačidlo je v pätičke úvodnej stránky, stránky s nájdeným citátom a právnych stránok. Na chybovej stránke sa analytika neponúka.</p>
 	<p>Po súhlase sa na meranie návštevnosti, kliknutí, posúvania a priebehu používania verejných stránok používa Microsoft Clarity. Text stránky je maskovaný. Cookies <code>_clck</code> a <code>_clsk</code> rozlišujú návštevníkov a spájajú zobrazenia do relácií. Reklamný súhlas zostáva vypnutý. Pri odvolaní súhlasu sa meranie zastaví a dostupné cookies Clarity sa odstránia.</p>
+	<p>Clarity môže zaznamenať adresu zobrazenej stránky, adresu, z ktorej ste prišli, aj adresy odkazov, na ktoré kliknete. Pred načítaním Clarity web kontroluje adresu stránky a adresu, z ktorej ste prišli. Z parametrov v týchto adresách pripúšťa iba verejné číslo citátu na tomto webe.</p>
 
 	<h2 id="tretie-strany">5. Príjemcovia údajov a tretie strany</h2>
 
@@ -280,10 +281,9 @@
 
 	<p>
 		Pri načítaní týchto obrázkov sa ich poskytovateľom sprístupní vaša
-		<strong>IP adresa</strong>, údaje o prehliadači a adresa navštívenej stránky.
-		Ide o technicky nevyhnutný dôsledok zobrazenia obrázka uloženého na cudzom serveri;
-		údaje sa nepoužívajú na vytváranie profilu návštevníka zo strany prevádzkovateľa
-		tohto webového sídla.
+		<strong>IP adresa</strong> a údaje o prehliadači. Prehliadač pri načítaní
+		bannerov neodosiela odkazujúcu adresu. Prevádzkovateľ tohto webového sídla
+		tieto údaje nepoužíva na vytváranie profilu návštevníka.
 	</p>
 
 	<p>
@@ -337,8 +337,18 @@
 			nevyžaduje dlhšiu dobu.
 		</li>
 		<li>
-			<strong>Iné údaje:</strong> žiadne ďalšie osobné údaje sa na tomto webovom sídle
-			neuchovávajú.
+			<strong>Voľba analytiky v prehliadači:</strong> súhlas aj odmietnutie sa ukladajú
+			v lokálnom úložisku na <strong>180 dní</strong>. Po uplynutí lehoty sa otázka
+			zobrazí znova. Táto lehota je nezávislá od lehôt, počas ktorých Microsoft
+			uchováva analytické údaje.
+		</li>
+		<li>
+			<strong>Analytika Microsoft Clarity:</strong> Microsoft spravidla uchováva
+			záznamy relácií 30 dní. Vybrané záznamy, označené relácie a údaje
+			o kliknutiach vrátane tepelných máp môže uchovávať až 9 mesiacov.
+			Podrobnosti sú v
+			<a href="https://learn.microsoft.com/en-us/clarity/setup-and-installation/data-retention" target="_blank" rel="noopener noreferrer">dokumentácii o uchovávaní údajov Clarity</a>
+			a v <a href="https://learn.microsoft.com/en-us/clarity/session-recordings/recordings-overview" target="_blank" rel="noopener noreferrer">prehľade záznamov relácií</a>.
 		</li>
 	</ul>
 
@@ -466,7 +476,7 @@
 
 <br>
 
-<?php require "./blocks/footer.sk.php"; ?>
+<?php require __DIR__ . "/blocks/footer.sk.php"; ?>
 
 </body>
 
