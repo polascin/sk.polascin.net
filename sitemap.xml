@@ -8,12 +8,12 @@
 		Obsahuje iba indexovateľné stránky. Súbory privacy.php a terms.php sú
 		označené ako noindex, adresáre blocks/, docs/ a files/ sú blokované
 		v .htaccess aj v robots.txt, a refbook.sk.php sa zobrazuje len s parametrom
-		?data=<id> — preto tu uvedené nie sú.
+		?data=<id>, preto tu uvedené nie sú.
 	-->
 
 	<url>
 		<loc>https://sk.polascin.net/</loc>
-		<lastmod>2026-12-19</lastmod>
+		<lastmod>2026-12-20</lastmod>
 		<changefreq>monthly</changefreq>
 		<priority>1.0</priority>
 		<xhtml:link rel="alternate" hreflang="sk" href="https://sk.polascin.net/"/>

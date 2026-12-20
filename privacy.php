@@ -107,7 +107,7 @@
 	<h1>Ochrana osobných údajov</h1>
 
 	<p class="legal-updated">
-		<strong>Posledná aktualizácia: 19. decembra 2026</strong>
+		<strong>Posledná aktualizácia: 20. decembra 2026</strong>
 	</p>
 
 	<p>
@@ -329,12 +329,12 @@
 			hostingu. Podľa jeho dokumentácie sú zálohy prístupových a chybových
 			záznamov dostupné <strong>14 dní</strong>
 			(<a href="https://www.websupport.sk/podpora/kb/serverove-logy/" target="_blank" rel="noopener noreferrer">Websupport, serverové logy</a>).
-			Pri kontrole 19. decembra 2026 boli na serveri denné zálohy od
-			4. decembra 2026. Dlhšie sa uchovávajú záznamy potrebné na objasnenie
+			Pri kontrole 20. decembra 2026 boli na serveri denné zálohy od
+			5. decembra 2026. Dlhšie sa uchovávajú záznamy potrebné na objasnenie
 			konkrétneho bezpečnostného incidentu, a to po dobu jeho vyšetrenia.
 			V spoločnom adresári záznamov hostingu ostali aj súbory z 30. marca 2019,
-			ktoré obsahujú aj prístupy na toto webové sídlo. Tie sa netýkajú dennej
-			rotácie.
+			ktoré obsahujú aj prístupy na toto webové sídlo. Mimo dennej rotácie je
+			tam aj archív z 19. januára 2020. Tieto staršie súbory na serveri ostávajú.
 		</li>
 		<li>
 			<strong>E-mailová komunikácia:</strong> uchováva sa po dobu potrebnú na vybavenie
